@@ -1,0 +1,26 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="login-container">
+        <h1>Welcome, {{ name }}!</h1>
+        <h2>Student Dashboard</h2>
+        <p>You have successfully logged in to HostelEase.</p>
+<p>
+    <a href="/rooms">View My Room Details</a>
+</p><p>
+    <a href="/complaint">Submit a Complaint</a>
+</p><p>
+    <a href="/my_complaints">My Complaints</a>
+</p>
+        <a href="/logout">Logout</a>
+    </div>
+
+</body>
+</html>

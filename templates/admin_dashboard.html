@@ -1,0 +1,33 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="login-container">
+        <h1>HostelEase</h1>
+        <h2>Admin Dashboard</h2>
+
+        <h3>Student Complaints</h3>
+
+        {% if complaints %}
+            {% for complaint in complaints %}
+                <div class="card">
+                    <p><b>Student:</b> {{ complaint[1] }}</p>
+                    <p><b>Email:</b> {{ complaint[2] }}</p>
+                    <p><b>Complaint:</b> {{ complaint[3] }}</p>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>No complaints available.</p>
+        {% endif %}
+
+        <a href="/admin-logout">Logout</a>
+    </div>
+
+</body>
+</html>

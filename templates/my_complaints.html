@@ -1,0 +1,30 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Complaints - HostelEase</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="login-container">
+        <h1>HostelEase</h1>
+        <h2>My Complaints</h2>
+
+        {% if complaints %}
+            {% for complaint in complaints %}
+                <div>
+                    <p><b>Complaint:</b> {{ complaint[2] }}</p>
+                    <hr>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>No complaints submitted yet.</p>
+        {% endif %}
+
+        <a href="/dashboard">Back to Dashboard</a>
+    </div>
+
+</body>
+</html>
